@@ -1,0 +1,36 @@
+security:
+    password_hashers:
+        Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface: 'auto'
+        
+    providers:
+        in_memory:
+            memory:
+                users:
+                    admin:
+                        password: '$2y$13$u/6FZzH9v.GmK2UnQvX76ON4bUL8TfRaiyb1uBvD0nXAi8DL6Zs16'
+                        roles: ['ROLE_ADMIN']
+                    user:
+                        password: '$2y$13$u/6FZzH9v.GmK2UnQvX76ON4bUL8TfRaiyb1uBvD0nXAi8DL6Zs16'
+                        roles: ['ROLE_USER']
+
+    firewalls:
+        dev:
+            pattern: ^/(_(profiler|wdt)|css|images|js)/
+            security: false
+
+        main:
+            lazy: true
+            provider: in_memory
+            http_basic: ~
+
+    access_control:
+        - { path: ^/dashboard, roles: ROLE_USER }
+
+when@test:
+    security:
+        password_hashers:
+            Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface:
+                algorithm: auto
+                cost: 4
+                time_cost: 3
+                memory_cost: 10
